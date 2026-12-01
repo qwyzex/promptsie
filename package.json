@@ -1,5 +1,5 @@
 {
-  "name": "teleprompter",
+  "name": "promptsie",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,7 +12,8 @@
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sass": "^1.108.2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.2",

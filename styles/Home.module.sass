@@ -1,0 +1,681 @@
+$paper: var(--paper)
+$paper-deep: var(--paper-raised)
+$ink: var(--ink)
+$muted: var(--muted)
+$rule: var(--line)
+$gold: var(--accent)
+$gold-dark: var(--accent-strong)
+
+.appShell
+  min-height: 100vh
+  display: flex
+  flex-direction: column
+  background: $paper
+  color: $ink
+
+.topbar
+  position: relative
+  z-index: 2
+  height: 76px
+  flex: 0 0 76px
+  padding: 0 clamp(22px, 5vw, 76px)
+  display: flex
+  align-items: center
+  justify-content: space-between
+  border-bottom: 1px solid $rule
+
+.themeToggle
+  min-width: 65px
+  padding: 8px 9px
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 7px
+  border: 1px solid $rule
+  border-radius: 4px
+  background: transparent
+  color: var(--muted)
+  font: 12px var(--font-geist-sans), Arial, sans-serif
+  cursor: pointer
+  transition: background .18s ease, color .18s ease
+  &:hover
+    background: var(--paper-hover)
+    color: var(--ink)
+  > span:first-child
+    color: var(--accent-strong)
+    font-size: 15px
+
+.brand
+  display: inline-flex
+  align-items: center
+  gap: 11px
+  color: $ink
+  font-size: 19px
+  font-weight: 750
+  letter-spacing: -.9px
+
+.brandMark
+  width: 29px
+  height: 29px
+  display: grid
+  place-items: center
+  border-radius: 8px 8px 8px 2px
+  background: $gold
+  color: var(--brand-ink)
+  font-family: Georgia, serif
+  font-size: 20px
+  font-weight: 700
+  letter-spacing: -2px
+
+.tabs
+  position: absolute
+  top: 50%
+  left: 50%
+  display: flex
+  align-items: center
+  gap: 24px
+  transform: translate(-50%, -50%)
+
+.tabButton
+  position: relative
+  padding: 12px 3px
+  border: 0
+  background: transparent
+  color: var(--muted)
+  font-family: var(--font-geist-sans), Arial, sans-serif
+  line-height: 1
+  font-size: 0
+  font-weight: 500
+  cursor: pointer
+  transition: color .18s ease
+  span
+    font: 500 13px/1 var(--font-geist-sans), Arial, sans-serif
+  &:hover
+    color: $ink
+
+.activeTab
+  color: $ink
+  font-weight: 700
+  span
+    font-weight: 700
+  &::after
+    position: absolute
+    right: 2px
+    bottom: 3px
+    left: 2px
+    height: 2px
+    border-radius: 2px
+    background: $gold
+    content: ""
+
+.liveDot
+  display: none
+
+.editorWorkspace
+  width: min(1380px, 100%)
+  min-height: 0
+  flex: 1
+  margin: 0 auto
+  padding: clamp(48px, 8vh, 94px) clamp(24px, 7vw, 110px) 64px
+  display: grid
+  grid-template-columns: minmax(260px, 340px) minmax(0, 720px)
+  align-items: start
+  justify-content: space-between
+  gap: clamp(50px, 8vw, 140px)
+
+.editorIntro
+  padding-top: 15px
+
+.eyebrow
+  margin-bottom: 23px
+  color: $muted
+  font-size: 11px
+  font-weight: 650
+  letter-spacing: .8px
+  span
+    display: none
+
+.title
+  margin: 0
+  color: $ink
+  font-family: Georgia, "Times New Roman", serif
+  font-size: clamp(43px, 4.8vw, 63px)
+  font-weight: 500
+  line-height: 1.02
+  letter-spacing: -2.8px
+  span
+    color: $gold-dark
+
+.intro
+  max-width: 290px
+  margin: 21px 0 38px
+  color: var(--muted)
+  font-size: 14px
+  line-height: 1.7
+
+.settings
+  padding-top: 21px
+  border-top: 1px solid $rule
+
+.settingHeading
+  display: flex
+  align-items: center
+  justify-content: space-between
+
+.controlLabel
+  color: var(--muted)
+  font-size: 12px
+  font-weight: 650
+
+.settingValue
+  color: $ink
+  font-size: 13px
+  font-weight: 650
+  font-variant-numeric: tabular-nums
+  small
+    margin-left: 5px
+    color: $muted
+    font-size: 10px
+    font-weight: 500
+
+.range
+  width: 100%
+  height: 3px
+  margin: 18px 0 0
+  appearance: none
+  border-radius: 3px
+  background: var(--line)
+  cursor: pointer
+  &::-webkit-slider-thumb
+    width: 14px
+    height: 14px
+    appearance: none
+    border: 3px solid $paper
+    border-radius: 50%
+    background: $gold-dark
+    box-shadow: 0 0 0 1px $gold-dark
+  &::-moz-range-thumb
+    width: 10px
+    height: 10px
+    border: 3px solid $paper
+    border-radius: 50%
+    background: $gold-dark
+    box-shadow: 0 0 0 1px $gold-dark
+
+.rangeEnds
+  display: flex
+  justify-content: space-between
+  margin-top: 9px
+  color: var(--soft)
+  font-size: 10px
+
+.fontHeading
+  margin-top: 25px
+
+.mirrorToggle
+  width: 100%
+  margin-top: 26px
+  padding: 18px 0 0
+  display: flex
+  align-items: center
+  gap: 12px
+  border: 0
+  border-top: 1px solid $rule
+  background: transparent
+  color: $ink
+  text-align: left
+  cursor: pointer
+  strong, small
+    display: block
+  strong
+    font-size: 13px
+    font-weight: 600
+  small
+    margin-top: 4px
+    color: $muted
+    font-size: 11px
+
+.mirrorIcon
+  width: 30px
+  height: 30px
+  display: grid
+  place-items: center
+  border: 1px solid $rule
+  border-radius: 50%
+  color: var(--muted)
+  font-size: 16px
+
+.switch
+  width: 34px
+  height: 19px
+  margin-left: auto
+  padding: 3px
+  border-radius: 12px
+  background: var(--line)
+  transition: background .2s ease
+  span
+    width: 13px
+    height: 13px
+    display: block
+    border-radius: 50%
+    background: var(--paper-raised)
+    box-shadow: 0 1px 2px var(--shadow-dot)
+    transition: transform .2s ease
+
+.mirrorToggle[aria-pressed="true"] .switch
+  background: $gold-dark
+  span
+    transform: translateX(15px)
+
+.scriptCard
+  min-width: 0
+  display: flex
+  flex-direction: column
+  padding: 0
+
+.scriptCardHeader
+  min-height: 43px
+  display: flex
+  align-items: center
+  justify-content: space-between
+  border-bottom: 1px solid $rule
+  > div
+    display: flex
+    align-items: center
+    gap: 9px
+
+.stageIcon
+  color: $gold-dark
+  font-size: 15px
+
+.textButton
+  padding: 4px 0
+  border: 0
+  background: none
+  color: var(--muted)
+  font-size: 11px
+  cursor: pointer
+  &:hover
+    color: var(--accent-strong)
+
+.scriptInput
+  width: 100%
+  min-height: 330px
+  margin-top: 16px
+  padding: 25px 27px
+  resize: vertical
+  border: 1px solid var(--line)
+  border-radius: 3px
+  outline: none
+  background: var(--paper-field)
+  box-shadow: 0 3px 10px var(--shadow-soft)
+  color: $ink
+  font: 16px/1.8 var(--font-geist-sans), Arial, sans-serif
+  transition: border-color .18s ease, box-shadow .18s ease
+  &:focus
+    border-color: var(--accent-strong)
+    box-shadow: 0 0 0 3px var(--accent-wash)
+  &::placeholder
+    color: var(--reader-muted)
+
+.scriptCardFooter
+  padding: 13px 2px 18px
+  display: flex
+  justify-content: space-between
+  color: var(--soft)
+  font-size: 11px
+  span:last-child
+    color: var(--muted)
+    font-size: 10px
+    font-weight: 600
+    letter-spacing: .4px
+
+.miniPreview
+  display: none
+
+.continueButton
+  min-height: 46px
+  align-self: flex-start
+  margin-top: 10px
+  padding: 0 18px
+  display: inline-flex
+  align-items: center
+  gap: 26px
+  border: 1px solid $ink
+  border-radius: 3px
+  background: $ink
+  color: $paper
+  font-size: 13px
+  font-weight: 650
+  cursor: pointer
+  transition: background .18s ease, color .18s ease
+  span
+    color: $gold
+    font-size: 17px
+  &:hover
+    background: var(--paper-hover)
+    border-color: var(--paper-hover)
+
+.prompterWorkspace
+  width: 100%
+  height: calc(100vh - 119px)
+  min-height: 500px
+  flex: 1
+  display: flex
+  flex-direction: column
+  overflow: hidden
+  background: var(--reader)
+  color: $ink
+  &:fullscreen
+    width: 100vw
+    height: 100vh
+    min-height: 0
+    padding: 0 clamp(16px, 4vw, 72px)
+    background: var(--reader)
+
+.prompterToolbar
+  min-height: 62px
+  flex: 0 0 62px
+  padding: 0 clamp(20px, 5vw, 76px)
+  display: flex
+  align-items: center
+  justify-content: space-between
+  border-bottom: 1px solid var(--line)
+
+.backButton, .toolButton
+  border: 0
+  background: none
+  color: var(--muted)
+  font: 500 12px var(--font-geist-sans), Arial, sans-serif
+  cursor: pointer
+  transition: color .18s ease
+  &:hover
+    color: $ink
+  span
+    margin-left: 7px
+
+.readerControls
+  display: flex
+  align-items: center
+  gap: clamp(14px, 2.5vw, 35px)
+
+.readerSetting
+  display: flex
+  align-items: center
+  gap: 10px
+  color: var(--muted)
+  font-size: 10px
+  letter-spacing: .15px
+  input
+    width: clamp(70px, 8vw, 108px)
+    accent-color: $gold-dark
+    cursor: pointer
+  b
+    min-width: 38px
+    color: $ink
+    font-size: 11px
+    font-weight: 600
+  small
+    margin-left: 3px
+    color: var(--muted)
+    font-size: 9px
+    font-weight: 500
+
+.toolButton
+  padding: 8px 9px
+  border: 1px solid var(--line)
+  border-radius: 3px
+  color: var(--muted)
+  font-size: 13px
+  span
+    font-size: 11px
+
+.toolActive
+  border-color: $gold-dark
+  color: var(--accent-strong)
+
+.readerFrame
+  position: relative
+  flex: 1
+  min-height: 0
+  overflow: hidden
+
+.reader
+  position: absolute
+  inset: 0
+  width: 100%
+  height: 100%
+  min-height: 0
+  overflow-x: hidden
+  overflow-y: auto
+  overscroll-behavior: contain
+  scrollbar-width: none
+  scroll-behavior: auto
+  &::-webkit-scrollbar
+    display: none
+
+.readerInner
+  width: 100%
+  max-width: 1340px
+  min-height: 100%
+  margin: 0 auto
+  padding: 40vh clamp(32px, 9vw, 160px) 52vh
+  color: $ink
+  font-weight: 450
+  line-height: 1.42
+  letter-spacing: -.025em
+  p
+    margin-bottom: 1.25em
+
+.readerFadeTop, .readerFadeBottom
+  position: absolute
+  z-index: 2
+  left: 0
+  width: 100%
+  height: 12vh
+  pointer-events: none
+
+.readerFadeTop
+  top: 0
+  background: linear-gradient(var(--reader) 0%, var(--reader)e8 35%, transparent 100%)
+
+.readerFadeBottom
+  bottom: 0
+  background: linear-gradient(transparent 0%, var(--reader)e8 70%, var(--reader) 100%)
+
+.focusLine
+  position: absolute
+  z-index: 3
+  top: 40%
+  left: 0
+  width: 100%
+  height: 0
+  border-top: 1px solid var(--focus-line)
+  pointer-events: none
+  span
+    position: absolute
+    top: -9px
+    left: clamp(22px, 5vw, 76px)
+    padding: 0 9px
+    background: var(--reader)
+    color: var(--accent-strong)
+    font-size: 10px
+    font-weight: 600
+    letter-spacing: .35px
+
+.mirrored .readerInner
+  transform: scaleX(-1)
+
+.prompterWorkspace .readerPlaceholder
+  color: var(--reader-muted)
+
+.prompterPlayback
+  min-height: 72px
+  flex: 0 0 72px
+  display: flex
+  align-items: center
+  justify-content: center
+  gap: 13px
+  border-top: 1px solid var(--line)
+
+.resetButton
+  width: 39px
+  height: 39px
+  border: 1px solid var(--line)
+  border-radius: 50%
+  background: transparent
+  color: #586b62
+  font-size: 21px
+  cursor: pointer
+  &:hover
+    background: var(--paper-hover)
+
+.playButton
+  min-width: 174px
+  height: 42px
+  padding: 0 18px
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 10px
+  border: 1px solid $gold
+  border-radius: 3px
+  background: $gold
+  color: var(--button-ink)
+  font-size: 12px
+  font-weight: 700
+  cursor: pointer
+  transition: background .18s ease, border-color .18s ease
+  &:hover:not(:disabled)
+    border-color: var(--accent-hover)
+    background: var(--accent-hover)
+  &:disabled
+    opacity: .5
+    cursor: not-allowed
+  span
+    font-size: 12px
+
+.spaceHint
+  color: var(--soft)
+  font-size: 10px
+  kbd
+    margin-left: 4px
+    padding: 3px 6px
+  border: 1px solid var(--line)
+    border-radius: 3px
+  color: #586b62
+    font: inherit
+
+.footer
+  min-height: 43px
+  flex: 0 0 43px
+  padding: 0 clamp(22px, 5vw, 76px)
+  display: flex
+  align-items: center
+  justify-content: space-between
+  border-top: 1px solid $rule
+  color: var(--muted)
+  font-size: 10px
+  i
+    padding: 0 5px
+    color: $gold-dark
+
+@media (max-width: 850px)
+  .editorWorkspace
+    grid-template-columns: minmax(220px, 290px) minmax(0, 1fr)
+    gap: 36px
+    padding-right: 34px
+    padding-left: 34px
+  .prompterToolbar
+    padding-right: 26px
+    padding-left: 26px
+  .readerInner
+    padding-right: 7vw
+    padding-left: 7vw
+
+@media (max-width: 650px)
+  .topbar
+    height: 64px
+    flex-basis: 64px
+    padding: 0 17px
+  .brand
+    gap: 8px
+    font-size: 16px
+  .brandMark
+    width: 26px
+    height: 26px
+  .tabs
+    left: 50%
+    right: auto
+    gap: 15px
+    transform: translate(-50%, -50%)
+  .brand > span:last-child
+    display: none
+  .themeToggle
+    min-width: 35px
+    padding: 7px
+    margin-left: auto
+  .themeLabel
+    display: none
+  .tabButton
+    padding: 11px 1px
+    font-size: 12px
+  .editorWorkspace
+    padding: 38px 20px 42px
+    grid-template-columns: 1fr
+    gap: 26px
+  .editorIntro
+    padding-top: 0
+  .eyebrow
+    margin-bottom: 13px
+  .title
+    font-size: 46px
+  .title br
+    display: none
+  .intro
+    max-width: 410px
+    margin: 14px 0 23px
+  .settings
+    padding-top: 17px
+  .scriptInput
+    min-height: 260px
+    padding: 18px
+    font-size: 15px
+  .scriptCardFooter
+    gap: 10px
+    font-size: 10px
+  .prompterWorkspace
+    height: calc(100dvh - 107px)
+    min-height: 0
+  .prompterToolbar
+    min-height: 58px
+    flex-basis: 58px
+    padding: 0 13px
+  .readerControls
+    gap: 8px
+  .readerSetting
+    gap: 4px
+    > span
+      display: none
+    input
+      width: 42px
+    b
+      min-width: 32px
+    small
+      display: none
+  .toolButton
+    padding: 7px
+    span
+      display: none
+  .readerInner
+    padding: 40vh 7vw 48vh
+  .prompterPlayback
+    min-height: 66px
+    flex-basis: 66px
+  .spaceHint
+    display: none
+  .footer
+    min-height: 38px
+    flex-basis: 38px
+    padding: 0 17px
+    font-size: 9px
