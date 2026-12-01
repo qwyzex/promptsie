@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Promptsie
 
-## Getting Started
+Promptsie is a simple, browser-based teleprompter. Write or paste a script, set a comfortable pace, then switch to a clear reading view with a fixed focus line.
 
-First, run the development server:
+## Features
+
+- Separate **Script** and **Prompter** views
+- Automatic script saving in your browser
+- Adjustable pace in lines per minute and adjustable text size
+- Mirrored text for glass teleprompters
+- Fullscreen reading mode with a fixed reading line
+- Spacebar playback, pause, and reset controls
+- Light and dark themes, with your theme choice saved on this device
+
+Scripts and theme preferences are stored locally in the browser. Promptsie does not send them to a server.
+
+## Run locally
+
+Install the dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To create and run a production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Use Promptsie
 
-To learn more about Next.js, take a look at the following resources:
+1. Enter or paste your script in the **Script** view. It saves as you type.
+2. Adjust the reading pace and text size. Turn on **Mirror text** if your setup uses a teleprompter mirror.
+3. Select **Prompter** or **Open Prompter** to switch to the reading view.
+4. Press **Start reading** or the spacebar to play or pause. Use the reset button to return to the beginning, or fullscreen for a distraction-free view.
+5. Use the theme control in the header to switch between light and dark mode. Promptsie follows your system theme until you choose one.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Built with
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Promptsie uses Next.js, React, TypeScript, and Sass.
