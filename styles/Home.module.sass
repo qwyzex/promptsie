@@ -440,6 +440,70 @@ $gold-dark: var(--accent-strong)
   min-height: 0
   overflow: hidden
 
+.cameraPreview
+  position: absolute
+  z-index: 4
+  top: 20px
+  right: clamp(18px, 4vw, 64px)
+  width: clamp(150px, 20vw, 260px)
+  overflow: hidden
+  border: 1px solid var(--line)
+  border-radius: 6px
+  background: #111
+  box-shadow: 0 8px 28px #0003
+  video
+    display: block
+    width: 100%
+    aspect-ratio: 16 / 9
+    object-fit: cover
+    transform: scaleX(-1)
+  span
+    display: block
+    padding: 7px 9px
+    color: #f8f8f4
+    font-size: 9px
+    letter-spacing: .5px
+
+.prompterPlayback
+  flex-wrap: wrap
+
+.cameraButton, .cameraClose
+  min-height: 39px
+  padding: 0 13px
+  border: 1px solid var(--line)
+  border-radius: 3px
+  background: var(--paper-raised)
+  color: $ink
+  font-size: 11px
+  font-weight: 650
+  cursor: pointer
+  &:hover
+    border-color: $gold-dark
+  span
+    margin-right: 5px
+    color: #d34336
+
+.stopRecording
+  border-color: #a74935
+  background: #a74935
+  color: white
+
+.cameraClose
+  padding: 0 9px
+  color: $muted
+  font-size: 9px
+
+.cameraMessage
+  padding: 9px 18px
+  color: $muted
+  font-size: 12px
+  text-align: center
+  a
+    margin-left: 5px
+    color: $gold-dark
+    font-weight: 700
+    text-decoration: underline
+
 .reader
   position: absolute
   inset: 0
