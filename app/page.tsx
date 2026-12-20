@@ -26,6 +26,7 @@ export default function Home() {
 	const [cameraReady, setCameraReady] = useState(false);
 	const [isRecording, setIsRecording] = useState(false);
 	const [recordingUrl, setRecordingUrl] = useState<string | null>(null);
+	const [recordingExtension, setRecordingExtension] = useState<"mp4" | "webm">("webm");
 	const [cameraError, setCameraError] = useState("");
 	const prompterRef = useRef<HTMLElement>(null);
 	const readerRef = useRef<HTMLElement>(null);
@@ -33,6 +34,7 @@ export default function Home() {
 	const streamRef = useRef<MediaStream | null>(null);
 	const recorderRef = useRef<MediaRecorder | null>(null);
 	const chunksRef = useRef<Blob[]>([]);
+	const stopCameraAfterRecordingRef = useRef(false);
 	const lastFrameRef = useRef<number | null>(null);
 	const scrollPositionRef = useRef(0);
 
@@ -152,7 +154,14 @@ export default function Home() {
 	};
 
 	const stopCamera = () => {
-		if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+		if (recorderRef.current?.state === "recording") {
+			stopCameraAfterRecordingRef.current = true;
+			recorderRef.current.stop();
+			setIsRecording(false);
+			setIsPlaying(false);
+			setCameraReady(false);
+			return;
+		}
 		streamRef.current?.getTracks().forEach((track) => track.stop());
 		streamRef.current = null;
 		setCameraReady(false);
@@ -160,19 +169,52 @@ export default function Home() {
 		setIsPlaying(false);
 	};
 
-	const startRecording = () => {
+	const startRecording = async () => {
 		const stream = streamRef.current;
-		if (!stream) return;
+		const video = cameraRef.current;
+		if (!stream || !video) return;
+		setCameraError("");
+		try {
+			await video.play();
+			if (!video.videoWidth || !video.videoHeight) {
+				const deadline = Date.now() + 8000;
+				while ((!video.videoWidth || !video.videoHeight) && Date.now() < deadline) {
+					await new Promise((resolve) => window.setTimeout(resolve, 100));
+				}
+			}
+			if (!video.videoWidth || !video.videoHeight || !stream.getVideoTracks().some((track) => track.readyState === "live")) {
+				throw new Error("No live camera picture is available.");
+			}
+		} catch {
+			setCameraError("The camera has not produced a picture yet. Check the preview and try again.");
+			return;
+		}
 		if (recordingUrl) URL.revokeObjectURL(recordingUrl);
 		setRecordingUrl(null);
 		chunksRef.current = [];
-		const mimeType = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find((type) => MediaRecorder.isTypeSupported(type));
-		const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+		const mimeType = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find((type) => MediaRecorder.isTypeSupported(type));
+		let recorder: MediaRecorder;
+		try {
+			recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+		} catch {
+			setCameraError("This browser could not start a recording with the available camera format.");
+			return;
+		}
 		recorder.ondataavailable = (event) => { if (event.data.size) chunksRef.current.push(event.data); };
 		recorder.onstop = () => {
-			if (chunksRef.current.length) setRecordingUrl(URL.createObjectURL(new Blob(chunksRef.current, { type: recorder.mimeType || "video/webm" })));
+			const outputType = recorder.mimeType || "video/webm";
+			const blob = new Blob(chunksRef.current, { type: outputType });
+			setRecordingExtension(outputType.toLowerCase().includes("mp4") ? "mp4" : "webm");
+			if (blob.size) setRecordingUrl(URL.createObjectURL(blob));
+			else setCameraError("The recording came back empty. Please try again.");
+			if (stopCameraAfterRecordingRef.current) {
+				streamRef.current?.getTracks().forEach((track) => track.stop());
+				streamRef.current = null;
+				stopCameraAfterRecordingRef.current = false;
+			}
 		};
-		recorder.start();
+		recorder.onerror = () => setCameraError("Recording ran into a browser error. Try a shorter recording or another browser.");
+		recorder.start(1000);
 		recorderRef.current = recorder;
 		setIsRecording(true);
 		const reader = readerRef.current;
@@ -257,7 +299,7 @@ export default function Home() {
 						<span className={styles.spaceHint}>OR PRESS <kbd>SPACE</kbd></span>
 					</div>
 					{cameraError && <p className={styles.cameraMessage} role="alert">{cameraError}</p>}
-					{recordingUrl && <p className={styles.cameraMessage}>Recording ready. <a href={recordingUrl} download="promptsie-recording.webm">Download video</a></p>}
+					{recordingUrl && <p className={styles.cameraMessage}>Recording ready. <a href={recordingUrl} download={`promptsie-recording.${recordingExtension}`}>Download {recordingExtension.toUpperCase()} video</a></p>}
 				</section>
 			)}
 			<footer className={styles.footer}><span>PROMPTSIE</span><span>SPACE TO PLAY / PAUSE</span></footer>
